@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Önyargıları Yıkın, Hayata Bağlayın | Organ Bağışı Gerçekleri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+        .animate-heartbeat {
+            animation: pulse-slow 2.4s infinite ease-in-out;
+        }
+        .card-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-transition:hover {
+            transform: translateY(-4px);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-heart-pulse text-lg animate-heartbeat"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Hayata Bağla</span>
+                    <span class="text-xs text-emerald-700 font-medium">Organ Bağışı Farkındalık Platformu</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#cekinceler" class="hover:text-emerald-600 transition">Çekinceler & Gerçekler</a>
+                <a href="#beyin-olumu" class="hover:text-emerald-600 transition">Beyin Ölümü vs Koma</a>
+                <a href="#organ-haritasi" class="hover:text-emerald-600 transition">1 Bağış = 8 Hayat</a>
+                <a href="#test" class="hover:text-emerald-600 transition">Önyargı Testi</a>
+                <a href="#rehber" class="hover:text-emerald-600 transition">Nasıl Bağışçı Olunur?</a>
+            </nav>
+
+            <!-- Action Button + Mobile Toggle -->
+            <div class="flex items-center gap-2">
+                <a href="#rehber" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm shadow-emerald-600/20 transition">
+                    <span>Bağış Adımları</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <button onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Menüyü Aç" class="md:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-bars text-base" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 shadow-lg">
+            <nav class="flex flex-col gap-1 text-sm font-medium text-slate-700">
+                <a href="#cekinceler" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">Çekinceler & Gerçekler</a>
+                <a href="#beyin-olumu" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">Beyin Ölümü vs Koma</a>
+                <a href="#organ-haritasi" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">1 Bağış = 8 Hayat</a>
+                <a href="#test" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">Önyargı Testi</a>
+                <a href="#rehber" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">Nasıl Bağışçı Olunur?</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-emerald-950 text-white pt-12 pb-20 lg:py-24">
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500 blur-3xl"></div>
+            <div class="absolute top-1/2 right-0 w-96 h-96 rounded-full bg-teal-400 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Tıbbi, Hukuki ve Manevi Doğrularla Bilgilendirme Platformu</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                    Önyargıları Yıkın, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Hayata Bağlayın:</span> Organ Bağışı Gerçekleri
+                </h1>
+
+                <p class="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed mb-8">
+                    İnsanların organ bağışından çekinmesinin en büyük sebebi <strong>merhametsizlik değil, yanlış bilgiler ve şehir efsaneleridir.</strong> En sık duyulan korkuların ardındaki bilimsel ve yasal gerçekleri birlikte inceleyelim.
+                </p>
+
+                <!-- Quick Navigation Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-14">
+                    <a href="#cekinceler" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <span>Çekinceleri İncele</span>
+                    </a>
+                    <a href="#beyin-olumu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition">
+                        <i class="fa-solid fa-brain text-teal-300"></i>
+                        <span>Beyin Ölümü Farkı</span>
+                    </a>
+                    <a href="#test" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/30 text-teal-200 font-semibold text-sm sm:text-base transition">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span>Kendini Test Et</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Highlighted Stat Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+                <a href="#organ-haritasi" class="group bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 hover:border-emerald-400/40 rounded-2xl p-6 flex items-start gap-4 transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 text-xl">
+                        <i class="fa-solid fa-users-rays"></i>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-white mb-1 group-hover:text-emerald-300 transition">1 Bağışçı = 8 Yeni Hayat</div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Tek bir bağışçının kalp, akciğer, karaciğer, böbrek, pankreas ve ince bağırsağı 8 kişiyi yaşatır; kornea ve dokuları ise onlarca hastaya umut olur.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="#beyin-olumu" class="group bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 hover:border-teal-400/40 rounded-2xl p-6 flex items-start gap-4 transition">
+                    <div class="w-12 h-12 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0 text-xl">
+                        <i class="fa-solid fa-heart-circle-exclamation"></i>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-white mb-1 group-hover:text-teal-300 transition">Beyin Ölümü ≠ Bitkisel Hayat</div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Bitkisel hayattaki hasta yaşıyordur ve iyileşebilir. Beyin ölümü ise tıbben ve hukuken <strong>kesin ölümdür</strong>; hayata dönüş ihtimali %0'dır.
+                        </p>
+                    </div>
+                </a>
+
+                <a href="#cekinceler" class="group bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 hover:border-sky-400/40 rounded-2xl p-6 flex items-start gap-4 transition">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0 text-xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-white mb-1 group-hover:text-sky-300 transition">7/24 Ulusal Koordinasyon (UKS)</div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Sağlık Bakanlığı UKS sistemi ile organlar sosyal statüye göre değil; doku uyumu ve tıbbi aciliyet puanına göre şeffaf biçimde dağıtılır.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE FEARS VS MEDICAL TRUTHS SECTION -->
+    <section id="cekinceler" class="scroll-mt-20 py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+                    <i class="fa-solid fa-scale-balanced"></i> Şehir Efsaneleri ve Doğrular
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    İnsanlar Neden Çekinir? Gerçek Nedir?
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+                    Toplumda organ bağışına karşı oluşan 6 temel çekinceyi kategorilere göre filtreleyin. Kartların üzerindeki <strong>"Gerçeği Gör"</strong> butonuna tıklayarak bilimsel ve hukuki açıklamaları inceleyin.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2 self-start md:self-auto bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                <button id="btn-mode-interactive" onclick="setCardViewMode('interactive')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+                    <i class="fa-solid fa-hand-pointer mr-1 text-emerald-600"></i> Etkileşimli Görünüm
+                </button>
+                <button id="btn-mode-expanded" onclick="setCardViewMode('expanded')" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                    <i class="fa-solid fa-book-open mr-1 text-teal-600"></i> Tüm Gerçekleri Aç
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-8 pb-4 border-b border-slate-200" id="category-filters">
+            <button onclick="filterMyths('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Tümü (6)</span>
+            </button>
+            <button onclick="filterMyths('tibbi')" data-filter="tibbi" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-2">
+                <i class="fa-solid fa-user-doctor text-emerald-600"></i>
+                <span>Tıbbi Korkular (3)</span>
+            </button>
+            <button onclick="filterMyths('dini')" data-filter="dini" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-2">
+                <i class="fa-solid fa-mosque text-amber-600"></i>
+                <span>Dini ve Manevi (1)</span>
+            </button>
+            <button onclick="filterMyths('yasal')" data-filter="yasal" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-2">
+                <i class="fa-solid fa-gavel text-sky-600"></i>
+                <span>Yasal ve Sistemik (2)</span>
+            </button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="myths-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 3. MEDICAL COMPARISON TABLE: BRAIN DEATH VS COMA -->
+    <section id="beyin-olumu" class="scroll-mt-20 py-16 lg:py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300 bg-teal-500/15 border border-teal-400/30 px-3.5 py-1.5 rounded-full mb-3">
+                    <i class="fa-solid fa-microscope"></i> En Çok Karıştırılan Tıbbi Kavram
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4">
+                    Beyin Ölümü vs. Bitkisel Hayat (Koma)
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    "Tam ölmeden organlarımı alırlar" korkusunun temelinde <strong>beyin ölümü</strong> ile <strong>bitkisel hayatın (koma)</strong> aynı şey sanılması yatar. Oysa biri yaşayan bir hastadır, diğeri ise tıbben ve hukuken kesin ölümdür.
+                </p>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl mb-12">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-700 bg-slate-950/60">
+                                <th class="p-4 sm:p-6 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400 w-1/4">
+                                    Klinik Kriter
+                                </th>
+                                <th class="p-4 sm:p-6 text-sm sm:text-lg font-extrabold text-rose-300 bg-rose-950/30 border-l border-slate-700 w-3/8">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-8 h-8 rounded-lg bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-400 shrink-0">
+                                            <i class="fa-solid fa-circle-xmark"></i>
+                                        </span>
+                                        <div>
+                                            <span>Beyin Ölümü</span>
+                                            <span class="block text-xs font-normal text-rose-200/80">Tıbben ve Hukuken Kesin Ölüm</span>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="p-4 sm:p-6 text-sm sm:text-lg font-extrabold text-emerald-300 bg-emerald-950/30 border-l border-slate-700 w-3/8">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                            <i class="fa-solid fa-heart-pulse"></i>
+                                        </span>
+                                        <div>
+                                            <span>Bitkisel Hayat / Koma</span>
+                                            <span class="block text-xs font-normal text-emerald-200/80">Tedavisi Süren Yaşayan Hasta</span>
+                                        </div>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-700/70 text-xs sm:text-sm">
+                            <tr class="hover:bg-slate-800/50 transition">
+                                <td class="p-4 sm:p-6 font-bold text-white bg-slate-900/40">
+                                    <i class="fa-solid fa-book-medical text-teal-400 mr-2"></i> Tıbbi Tanım
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-rose-950/10">
+                                    Tüm beyin, beyincik ve <strong>beyin sapı</strong> fonksiyonlarının tam ve geri dönüşümsüz olarak kaybıdır. <span class="text-rose-300 font-semibold">Kesin ölümdür.</span>
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-emerald-950/10">
+                                    Bilinç ve farkındalık kaybıdır ancak beyin sapı çalışmaya devam eder. <span class="text-emerald-300 font-semibold">Kişi hayattadır (yaşayan hastadır).</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/50 transition">
+                                <td class="p-4 sm:p-6 font-bold text-white bg-slate-900/40">
+                                    <i class="fa-solid fa-eye text-teal-400 mr-2"></i> Beyin Sapı Refleksleri
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-rose-950/10">
+                                    <strong>Tamamen yoktur.</strong> Göz bebeği ışık refleksi, kornea refleksi, öğürme ve öksürük reflekslerinin hiçbiri alınamaz. Beyne kan gitmez.
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-emerald-950/10">
+                                    <strong>Korunmuş olabilir.</strong> Beyin sapı sağlam olduğu için iç organ kontrolü, uyku-uyanıklık döngüsü ve temel refleksler sürer.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/50 transition">
+                                <td class="p-4 sm:p-6 font-bold text-white bg-slate-900/40">
+                                    <i class="fa-solid fa-lungs text-teal-400 mr-2"></i> Solunum Durumu
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-rose-950/10">
+                                    Kendi kendine nefes alması <strong>imkansızdır (Apne testi pozitiftir)</strong>. Sadece yapay solunum cihazı (ventilatör) akciğerlere hava basar.
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-emerald-950/10">
+                                    Çoğunlukla <strong>kendi kendine nefes alabilir</strong> veya geçici olarak solunum desteğine ihtiyaç duyabilir.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/50 transition">
+                                <td class="p-4 sm:p-6 font-bold text-white bg-slate-900/40">
+                                    <i class="fa-solid fa-rotate-left text-teal-400 mr-2"></i> Hayata Dönüş İhtimali
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-rose-950/10">
+                                    <span class="inline-block px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-300 font-bold mr-1">%0 (İmkansız)</span>
+                                    Tıp tarihinde beyin ölümü gerçekleşip hayata dönen tek bir vaka bile yoktur. Cihaz desteği sürse de kısa sürede kalp de durur.
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-emerald-950/10">
+                                    <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-bold mr-1">İyileşme İhtimali Vardır</span>
+                                    Aylar veya yıllar sonra komadan/bitkisel hayattan uyanan hastalar bu gruptadır (basında yanlışlıkla "beyin ölümüydü uyandı" diye haberleştirilir).
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/50 transition">
+                                <td class="p-4 sm:p-6 font-bold text-white bg-slate-900/40">
+                                    <i class="fa-solid fa-hand-holding-medical text-teal-400 mr-2"></i> Organ Bağışı Durumu
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-rose-950/10">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs">
+                                        <i class="fa-solid fa-check"></i> Organ Nakli Yapılabilir
+                                    </span>
+                                    <p class="mt-1.5 text-xs text-slate-300">Kalp tamamen durmadan ve organlar oksijensiz kalmadan aile onayıyla nakil gerçekleştirilebilir.</p>
+                                </td>
+                                <td class="p-4 sm:p-6 text-slate-200 border-l border-slate-700 bg-emerald-950/10">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-600 text-white font-bold text-xs">
+                                        <i class="fa-solid fa-ban"></i> Kesinlikle Yapılamaz
+                                    </span>
+                                    <p class="mt-1.5 text-xs text-slate-300">Hasta hayatta olduğu için tedavisinin sürdürülmesi esastır; organ alımı tıbben ve hukuken suçtur.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-6 sm:p-8">
+                <h3 class="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2.5">
+                    <i class="fa-solid fa-file-shield text-emerald-400"></i>
+                    <span>Türkiye'de Beyin Ölümü Kararı Nasıl Verilir? (Sıfır Hata Protokolü)</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                    <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
+                        <div class="text-emerald-400 font-bold mb-1">1. Klinik Ön Koşullar ve Testler</div>
+                        <p class="text-slate-300">Koma nedeninin kesinleşmesi, vücut ısısı ve tansiyonun normal olması, ilaç/zehirlenme etkisinin dışlanması ve tüm beyin sapı reflekslerinin yokluğu kontrol edilir.</p>
+                    </div>
+                    <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
+                        <div class="text-emerald-400 font-bold mb-1">2. Apne Testi & Beyin Kan Akımı</div>
+                        <p class="text-slate-300">Hastanın kendi kendine solunum başlatamadığı <strong>Apne Testi</strong> ile kanıtlanır. Gerekli durumlarda Beyin Anjiyografisi / Doppler ile beyne hiç kan gitmediği görüntülenir.</p>
+                    </div>
+                    <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/60">
+                        <div class="text-emerald-400 font-bold mb-1">3. Bağımsız Uzman Hekimler Kurulu</div>
+                        <p class="text-slate-300">Karar tek bir doktor tarafından verilemez; <strong>Nöroloji veya Beyin Cerrahisi uzmanı</strong> ile <strong>Anesteziyoloji ve Reanimasyon veya Yoğun Bakım uzmanından</strong> oluşan heyetin oybirliği şarttır.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE "1 BAĞIŞÇI = 8 HAYAT" EXPLORER -->
+    <section id="organ-haritasi" class="scroll-mt-20 py-16 bg-emerald-50/60 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-seedling"></i> Yaşam Zinciri
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Bağışlanan Hangi Organ ve Dokular Hayat Kurtarır?
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Aşağıdaki organ ve dokulara tıklayarak her birinin hastalar için ne anlama geldiğini inceleyebilirsiniz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-6" id="organ-buttons"></div>
+            <div id="organ-detail-box" class="bg-white rounded-2xl p-6 sm:p-8 border border-emerald-200 shadow-sm max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE MINI QUIZ ("ÖNYARGI TESTİ" - 4 QUESTIONS) -->
+    <section id="test" class="scroll-mt-20 py-16 lg:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full mb-3">
+                <i class="fa-solid fa-clipboard-question"></i> Kendini Test Et
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Organ Bağışı Önyargı Testi (4 Soru)
+            </h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                Organ bağışı hakkında doğru bildiğiniz yanlışları 4 kısa soruda test edin. Şıklara tıkladığınızda tıbbi ve hukuki açıklamayı anında görebilirsiniz.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold text-sm" id="quiz-step-badge">
+                        1/4
+                    </span>
+                    <div>
+                        <span class="text-xs text-slate-400 block">Farkındalık Testi</span>
+                        <span class="text-sm font-bold" id="quiz-progress-title">Soru 1 / 4</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="text-xs sm:text-sm font-semibold bg-white/10 px-3.5 py-1.5 rounded-lg">
+                        Doğru Sayısı: <span id="quiz-score" class="text-emerald-400 font-extrabold">0</span> / 4
+                    </div>
+                    <button onclick="resetQuiz()" class="text-xs text-slate-300 hover:text-white underline">
+                        Testi Sıfırla
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-10" id="quiz-body"></div>
+        </div>
+    </section>
+
+    <!-- 6. STEP-BY-STEP GUIDE: HOW TO BECOME A DONOR -->
+    <section id="rehber" class="scroll-mt-20 py-16 lg:py-24 bg-gradient-to-b from-slate-100 to-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+                    <i class="fa-solid fa-route"></i> Harekete Geçin
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    Nasıl Organ Bağışçısı Olunur? (2 Kritik Adım)
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    Türkiye'de 18 yaşını doldurmuş ve akli dengesi yerinde olan her birey kolayca bağışçı olabilir. Ancak sürecin tamamlanması için <strong>ikinci adım</strong> hayati önem taşır.
+                </p>
+            </div>
+
+            <!-- Video Yerleştirme Alanı (Video hazır olduğunda YouTube Embed kodu buraya eklenecek) -->
+            <div id="video-alani" class="mb-12 max-w-3xl mx-auto"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Step 1 Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm mb-5 shadow-sm">
+                            <span>1. ADIM</span>
+                            <span>•</span>
+                            <span>Resmi Kayıt (2 Dakika)</span>
+                        </div>
+
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">
+                            e-Nabız, e-Devlet veya Sağlık Kuruluşlarından Bildirim Oluşturun
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            Artık fiziksel kart taşımanıza gerek kalmadan dijital ortamda veya yüz yüze başvurarak Türkiye Organ ve Doku Bağışı Bilgi Sistemi'ne (TODBS) kaydınızı yapabilirsiniz:
+                        </p>
+
+                        <ul class="space-y-3 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                                <i class="fa-solid fa-mobile-screen-button text-emerald-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <strong class="text-slate-900 block">e-Nabız & e-Devlet Üzerinden:</strong>
+                                    Profilinizdeki <em>"Organ Bağışı"</em> sekmesine girerek hangi organ ve dokularınızı bağışlamak istediğinizi seçip anında onaylayabilirsiniz.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                                <i class="fa-solid fa-hospital-user text-emerald-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <strong class="text-slate-900 block">Sağlık Kuruluşları:</strong>
+                                    Devlet ve üniversite hastanelerindeki Organ Bağışı Birimleri, İl Sağlık Müdürlükleri veya Toplum Sağlığı Merkezlerinde 2 tanık huzurunda form doldurabilirsiniz.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span><i class="fa-solid fa-rotate text-emerald-600 mr-1"></i> Kararınızı dilediğiniz zaman e-Nabız'dan güncelleyebilirsiniz.</span>
+                        <span class="font-semibold text-emerald-700">2238 Sayılı Kanun</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 Card -->
+                <div class="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm mb-5 shadow-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <span>2. ADIM (EN ÖNEMLİ ADIM)</span>
+                            <span>•</span>
+                            <span>Aile İle Konuşmak</span>
+                        </div>
+
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+                            Kararınızı Mutlaka Ailenizle Paylaşın ve Vasiyetinizi Bırakın
+                        </h3>
+                        <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed mb-6">
+                            Türkiye'deki yasal uygulamaya göre, kişinin organ bağışı kartı olsa dahi beyin ölümü gerçekleştiğinde <strong>birinci derece yakınlarından (eş, reşit çocuklar, anne, baba veya kardeş) onay alınmaktadır.</strong>
+                        </p>
+
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 sm:p-5 mb-6">
+                            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-comment-medical"></i>
+                                <span>Ailenizle Paylaşabileceğiniz Örnek Mesaj Metni:</span>
+                            </div>
+                            <p id="family-message-text" class="text-xs sm:text-sm text-white italic leading-relaxed">
+                                "Canım ailem; bugün sağlıklı ve hayattayken önemli bir kararımı sizinle paylaşmak istiyorum. Bir gün başıma beklenmedik bir şey gelir ve tıbben geri dönüşü olmayan beyin ölümüm gerçekleşirse, organlarımın toprak olmak yerine başka insanlara can olmasını istiyorum. Zor bir anda bu kararı sizin omuzlarınıza bırakmamak için irademi şimdiden bilmenizi istedim."
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button onclick="copyFamilyMessage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs transition">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Mesajı Kopyala (WhatsApp / Not)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/15 flex items-center gap-3 text-xs text-emerald-200">
+                        <i class="fa-solid fa-circle-info text-base text-amber-300 shrink-0"></i>
+                        <span>Aileler, yakınlarının hayattayken ne istediğini net olarak bildiklerinde yas anında %80'in üzerinde onay vermektedir.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>
+                    <span class="text-white font-bold block">Hayata Bağla • Organ Bağışı Farkındalık Platformu</span>
+                    <span class="text-xs text-slate-500">Tıbbi, Hukuki ve Etik Bilgilendirme Rehberi • 2238 Sayılı Kanun & UKS Esasları</span>
+                </div>
+            </div>
+            <div class="text-center sm:text-right text-xs text-slate-500">
+                <p>"Bağışlanan her organ, filizlenen yeni bir hayattır."</p>
+                <p class="mt-1">Toplumda organ bağışı farkındalığını artırmak amacıyla hazırlanmıştır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.toggle('hidden');
+            icon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.add('hidden');
+            icon.className = 'fa-solid fa-bars text-base';
+        }
+
+        const mythsData = [
+            {
+                id: 1,
+                category: 'tibbi',
+                categoryLabel: 'Tıbbi Korkular',
+                categoryBadgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                icon: 'fa-bed-pulse',
+                fearTitle: '"Ya tam ölmeden organlarımı alırlarsa? Belki komadan uyanırım."',
+                fearSummary: 'Beyin ölümü ile bitkisel hayatın (koma) karıştırılmasından kaynaklanan en yaygın korku.',
+                truthTitle: 'Beyin ölümü koma değildir; tıbben ve hukuken %100 kesin ölümdür.',
+                truthDetail: 'Beyin ölümü, tüm beyin ve beyin sapı fonksiyonlarının geri dönüşümsüz kaybıdır. Bitkisel hayattaki (komadaki) hastaların beyin sapı çalışır ve uyanma ihtimalleri vardır; onlardan kesinlikle organ alınamaz. Beyin ölümü ise uzman hekimler kurulunca (nöroloji/nöroşirürji, anesteziyoloji ve yoğun bakım) apne testi ve beyin kan akımı görüntüleme testleriyle kesin olarak onaylanır.',
+                reference: 'T.C. Sağlık Bakanlığı Beyin Ölümü Tanı Yönergesi'
+            },
+            {
+                id: 2,
+                category: 'tibbi',
+                categoryLabel: 'Tıbbi Korkular',
+                categoryBadgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                icon: 'fa-truck-medical',
+                fearTitle: '"Bağışçı olduğumu görürlerse acilde beni kurtarmak için yeterince çaba harcamazlar."',
+                fearSummary: 'Hastaneye ağır yaralı gidildiğinde doktorların tedaviyi yarım bırakacağı endişesi.',
+                truthTitle: 'Acil/Yoğun Bakım ekibi ile Organ Nakli ekibi tamamen birbirinden bağımsızdır.',
+                truthDetail: 'Acil servis ve yoğun bakım hekimlerinin ilk, tek ve yeminli görevi hastayı yaşatmaktır. Tedaviyi yürüten doktorlar hastanın organ bağışçısı olup olmadığını görmez ve sorgulamaz. Bağış durumu ancak tüm kurtarma çabalarına rağmen beyin ölümü kesinleştikten sonra bağımsız Organ Nakli Koordinatörü tarafından sistemde sorgulanır.',
+                reference: 'Hekimlik Meslek Etiği Kuralları & UKS Protokolü'
+            },
+            {
+                id: 3,
+                category: 'tibbi',
+                categoryLabel: 'Tıbbi Korkular',
+                categoryBadgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                icon: 'fa-hand-holding-heart',
+                fearTitle: '"Beden bütünlüğüm bozulur, cenazem parçalanmış halde teslim edilir."',
+                fearSummary: 'Operasyon sonrası cenazenin dış görünüşünün bozulacağı ve saygısızca işlem yapılacağı korkusu.',
+                truthTitle: 'Organ alımı ameliyathanede büyük bir saygı ve estetik cerrahi özenle yapılır.',
+                truthDetail: 'Organ alımı, normal bir cerrahi ameliyat ciddiyeti ve saygısıyla steril ameliyathane ortamında gerçekleştirilir. İşlem sonrasında tüm cerrahi kesiler estetik dikişlerle özenle kapatılır, gerekli bölgelere doku/protez desteği yerleştirilir. Cenazenin beden bütünlüğü ve dış görünüşü tamamen korunarak yıkanmaya ve defin işlemine uygun şekilde aileye teslim edilir.',
+                reference: '2238 Sayılı Kanun & Cerrahi Organ Alım Standartları'
+            },
+            {
+                id: 4,
+                category: 'dini',
+                categoryLabel: 'Dini ve Manevi',
+                categoryBadgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                icon: 'fa-hands-praying',
+                fearTitle: '"Dinen günah olabilir veya ahirette bedenim eksik kalır."',
+                fearSummary: 'Organ bağışının İslam dinine uygun olmadığı veya ölüye eziyet sayılacağı yanılgısı.',
+                truthTitle: 'Diyanet İşleri Başkanlığı organ bağışını "insanın insana yapabileceği en büyük yardım" olarak tanımlamıştır.',
+                truthDetail: 'Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (06.03.1980 tarih ve 396 sayılı kararı ile) zaruret halinde hayat kurtarmak amacıyla organ ve doku bağışının caiz olduğunu açıkça bildirmiştir. Kur\'an-ı Kerim\'de Maide Suresi 32. ayette "Kim bir kimseye hayat verirse, bütün insanlara hayat vermiş gibi olur" buyrulmaktadır.',
+                reference: 'Diyanet İşleri Yüksek Kurulu 396/13 Sayılı Kararı'
+            },
+            {
+                id: 5,
+                category: 'yasal',
+                categoryLabel: 'Yasal ve Sistemik',
+                categoryBadgeClass: 'bg-sky-100 text-sky-800 border-sky-200',
+                icon: 'fa-network-wired',
+                fearTitle: '"Organlarım zenginlere, ünlülere veya torpillilere öncelikli verilir."',
+                fearSummary: 'Bağışlanan organların dağıtımında adaletsizlik veya kayırma yapılacağı şüphesi.',
+                truthTitle: 'Dağıtım, Ulusal Koordinasyon Sistemi (UKS) tarafından şeffaf ve dijital algoritmayla yapılır.',
+                truthDetail: 'Türkiye\'de bağışlanan her organ, Sağlık Bakanlığı Ulusal Organ ve Doku Nakli Koordinasyon Sistemi (UKS) tarafından merkezi yazılımla eşleştirilir. Sistem; kan grubu, doku uyumu (HLA), tıbbi aciliyet durumu, bekleme süresi ve yaş kriterlerine göre alıcıyı otomatik belirler. Sosyal statü, ünlü olma veya maddi gücün sıralamaya hiçbir etkisi yoktur.',
+                reference: 'Sağlık Bakanlığı UKS Yönergesi'
+            },
+            {
+                id: 6,
+                category: 'yasal',
+                categoryLabel: 'Yasal ve Sistemik',
+                categoryBadgeClass: 'bg-sky-100 text-sky-800 border-sky-200',
+                icon: 'fa-people-roof',
+                fearTitle: '"Ben bağışlasam bile ailem izin vermez veya süreç çok karmaşık."',
+                fearSummary: 'Kişinin bağış kartı olsa bile vefat anında ailenin reddetmesi ve sürecin belirsizliği.',
+                truthTitle: 'Hayattayken ailenizle konuşup vasiyetinizi paylaşmak tüm engelleri ortadan kaldırır.',
+                truthDetail: 'Türkiye\'de yasal olarak kişinin organ bağışı kartı olsa dahi vefat (beyin ölümü) anında birinci derece yakınlarından onay alınır. Ailelerin reddetmesinin en büyük nedeni, kaybettikleri yakınlarının bu konudaki isteğini bilmemeleridir. Bu yüzden e-Nabız\'dan kayıt olmanın yanı sıra bu kararı hayattayken ailenizle açıkça konuşmak en kritik adımdır.',
+                reference: '2238 Sayılı Organ ve Doku Alınması, Saklanması ve Nakli Hakkında Kanun'
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentViewMode = 'interactive';
+        const revealedCards = new Set([1]);
+
+        function renderMyths() {
+            const grid = document.getElementById('myths-grid');
+            const filtered = currentFilter === 'all'
+                ? mythsData
+                : mythsData.filter(item => item.category === currentFilter);
+
+            grid.innerHTML = filtered.map(item => {
+                const isRevealed = currentViewMode === 'expanded' || revealedCards.has(item.id);
+
+                return `
+                <div class="card-transition rounded-3xl border ${isRevealed ? 'border-emerald-300 bg-white shadow-lg' : 'border-slate-200 bg-white shadow-sm'} flex flex-col justify-between overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold border ${item.categoryBadgeClass}">
+                                ${item.categoryLabel}
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Çekince #${item.id}</span>
+                        </div>
+
+                        <div class="bg-rose-50/80 border border-rose-200/80 rounded-2xl p-4 mb-4">
+                            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rose-700 mb-1.5">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span>İnsanlar Neden Çekinir? (Yanılgı)</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                                ${item.fearTitle}
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1.5">
+                                ${item.fearSummary}
+                            </p>
+                        </div>
+
+                        ${isRevealed ? `
+                            <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-4 transition-all">
+                                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                    <span>Gerçek Nedir? (Tıbbi & Hukuki Açıklama)</span>
+                                </div>
+                                <h4 class="text-sm sm:text-base font-bold text-emerald-950 mb-2 leading-snug">
+                                    ${item.truthTitle}
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+                                    ${item.truthDetail}
+                                </p>
+                                <div class="pt-2.5 border-t border-emerald-200/70 text-[11px] text-emerald-900 font-medium flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bookmark text-emerald-600"></i>
+                                    <span>Dayanak: ${item.reference}</span>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="rounded-2xl border border-dashed border-slate-300 p-5 text-center bg-slate-50/60">
+                                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </div>
+                                <p class="text-xs text-slate-600 mb-3">
+                                    Bu çekincenin ardındaki bilimsel, hukuki ve dini gerçeği görmek için tıklayın.
+                                </p>
+                                <button onclick="toggleCardReveal(${item.id})" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-unlock-keyhole"></i>
+                                    <span>Tıbbi ve Hukuki Gerçeği Gör</span>
+                                </button>
+                            </div>
+                        `}
+                    </div>
+
+                    ${currentViewMode === 'interactive' && isRevealed ? `
+                        <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+                            <button onclick="toggleCardReveal(${item.id})" class="text-xs text-slate-500 hover:text-slate-900 font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-eye-slash"></i>
+                                <span>Açıklamayı Gizle</span>
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+                `;
+            }).join('');
+        }
+
+        function toggleCardReveal(id) {
+            if (revealedCards.has(id)) {
+                revealedCards.delete(id);
+            } else {
+                revealedCards.add(id);
+            }
+            renderMyths();
+        }
+
+        function filterMyths(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = 'filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition flex items-center gap-2';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-2';
+                }
+            });
+            renderMyths();
+        }
+
+        function setCardViewMode(mode) {
+            currentViewMode = mode;
+            const btnInteractive = document.getElementById('btn-mode-interactive');
+            const btnExpanded = document.getElementById('btn-mode-expanded');
+
+            if (mode === 'interactive') {
+                btnInteractive.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+                btnExpanded.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            } else {
+                btnExpanded.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+                btnInteractive.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            }
+            renderMyths();
+        }
+
+        const organsData = [
+            {
+                id: 'kalp',
+                name: 'Kalp',
+                icon: 'fa-heart-pulse',
+                lives: '1 Hayat',
+                desc: 'Son evre kalp yetmezliği olan ve yapay destek cihazlarıyla yaşamaya çalışan bir hastaya doğrudan yeni bir ömür kazandırır. Sadece beyin ölümü gerçekleşmiş bağışçılardan alınabilir.'
+            },
+            {
+                id: 'akciger',
+                name: 'Akciğerler (2)',
+                icon: 'fa-lungs',
+                lives: '2 Hayat',
+                desc: 'Sağ ve sol akciğer lobları ayrı ayrı iki farklı hastaya veya tek bir hastaya nakledilerek oksijen tüpüne bağımlı hastaların yeniden nefes almasını sağlar.'
+            },
+            {
+                id: 'karaciger',
+                name: 'Karaciğer',
+                icon: 'fa-droplet',
+                lives: '1-2 Hayat',
+                desc: 'Kendini yenileyebilen mucizevi bir organdır. Kadavradan alınan bir karaciğer ikiye bölünerek (split) hem bir çocuğa hem de bir yetişkine aynı anda nakledilebilir.'
+            },
+            {
+                id: 'bobrek',
+                name: 'Böbrekler (2)',
+                icon: 'fa-notes-medical',
+                lives: '2 Hayat',
+                desc: 'Türkiye\'de en çok beklenen organdır. İki böbrek, haftada 3 gün diyaliz makinesine bağlı yaşayan iki ayrı hastayı diyalizden kurtarıp normal hayata döndürür.'
+            },
+            {
+                id: 'pankreas',
+                name: 'Pankreas',
+                icon: 'fa-syringe',
+                lives: '1 Hayat',
+                desc: 'Ağır komplikasyonlu Tip 1 diyabet hastalarını insülin bağımlılığından ve organ hasarından kurtarır.'
+            },
+            {
+                id: 'incebagirsak',
+                name: 'İnce Bağırsak',
+                icon: 'fa-dna',
+                lives: '1 Hayat',
+                desc: 'Bağırsak yetmezliği nedeniyle sadece damardan beslenebilen (TPN) hastaların yeniden normal beslenebilmesini sağlar.'
+            },
+            {
+                id: 'kornea',
+                name: 'Kornea (2)',
+                icon: 'fa-eye',
+                lives: '2 Kişiye Işık',
+                desc: 'Gözün tamamı değil, yalnızca en dıştaki şeffaf saat camı tabakası alınır; cenazenin görünümü asla bozulmaz ve 2 görme engelli hastanın yeniden görmesini sağlar.'
+            },
+            {
+                id: 'doku',
+                name: 'Kalp Kapağı & Doku',
+                icon: 'fa-hand-holding-medical',
+                lives: 'Onlarca Hasta',
+                desc: 'Kalp kapakçıkları doğuştan kalp hastası bebekleri kurtarır; kemik, kıkırdak, tendon ve deri dokuları ise ağır yanık ve kanser hastalarına umut olur.'
+            }
+        ];
+
+        let activeOrganId = 'kalp';
+
+        function renderOrganExplorer() {
+            const btnContainer = document.getElementById('organ-buttons');
+            const detailBox = document.getElementById('organ-detail-box');
+
+            btnContainer.innerHTML = organsData.map(org => {
+                const isActive = org.id === activeOrganId;
+                return `
+                <button onclick="selectOrgan('${org.id}')" class="p-3 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-1.5 ${isActive ? 'bg-emerald-600 text-white border-emerald-600 shadow-md scale-[1.02]' : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40'}">
+                    <i class="fa-solid ${org.icon} text-lg ${isActive ? 'text-white' : 'text-emerald-600'}"></i>
+                    <span class="text-xs font-bold leading-tight">${org.name}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${org.lives}</span>
+                </button>
+                `;
+            }).join('');
+
+            const selected = organsData.find(o => o.id === activeOrganId);
+            detailBox.innerHTML = `
+                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl shrink-0">
+                    <i class="fa-solid ${selected.icon}"></i>
+                </div>
+                <div class="text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${selected.name} Bağışı</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">${selected.lives}</span>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${selected.desc}</p>
+                </div>
+            `;
+        }
+
+        function selectOrgan(id) {
+            activeOrganId = id;
+            renderOrganExplorer();
+        }
+
+        const quizQuestions = [
+            {
+                question: '1. Yoğun bakımda "beyin ölümü" tanısı konulan bir hastanın, mucize eseri iyileşip uyanma ihtimali nedir?',
+                options: [
+                    { text: 'Çok düşüktür (%1 civarındadır), bazen yıllar sonra uyanabilir.', isCorrect: false },
+                    { text: '%0\'dır (İmkansızdır). Beyin ölümü koma değil, tıbben ve hukuken kesin ölümdür.', isCorrect: true },
+                    { text: 'Cihaza bağlı kaldığı sürece beyni kendini yenileyebilir.', isCorrect: false }
+                ],
+                explanation: 'Doğru Gerçek: Basında "beyin ölümü gerçekleşti, 3 yıl sonra uyandı" şeklinde çıkan haberler tıbben komadaki (bitkisel hayattaki) hastalardır. Beyin ölümü gerçekleşen hiçbir hasta hayata dönemez.'
+            },
+            {
+                question: '2. Trafik kazası sonrası acil servise getirilen bir kişinin e-Nabız\'da organ bağışçısı olduğu görülürse süreç nasıl işler?',
+                options: [
+                    { text: 'Acil servis hekimleri hastanın bağış durumunu görmez; tek görevleri hastayı kurtarmaktır.', isCorrect: true },
+                    { text: 'Organları zarar görmesin diye bazı müdahaleler erken sonlandırılabilir.', isCorrect: false },
+                    { text: 'Organ nakli ekibi acil serviste hazır bekleyip müdahaleyi devralır.', isCorrect: false }
+                ],
+                explanation: 'Doğru Gerçek: Acil ve yoğun bakım doktorları ile organ nakli koordinasyon ekibi tamamen ayrıdır. Bağış kaydı, ancak tüm çabalara rağmen beyin ölümü gerçekleşirse sistemden sorgulanır.'
+            },
+            {
+                question: '3. Türkiye\'de bağışlanan bir organın hangi hastaya nakledileceğine kim karar verir?',
+                options: [
+                    { text: 'Ameliyatı yapan başhekim ve hastane yönetimi karar verir.', isCorrect: false },
+                    { text: 'Bağışçının ailesi hangi hastayı seçerse ona verilir.', isCorrect: false },
+                    { text: 'Sağlık Bakanlığı Ulusal Koordinasyon Sistemi (UKS) doku uyumu ve tıbbi aciliyete göre dijital olarak belirler.', isCorrect: true }
+                ],
+                explanation: 'Doğru Gerçek: UKS algoritması; kan grubu, doku uyumu, yaş, bekleme süresi ve tıbbi aciliyet kriterlerini otomatik puanlar. Zenginlik veya sosyal statünün hiçbir etkisi yoktur.'
+            },
+            {
+                question: '4. Türkiye\'de e-Devlet/e-Nabız üzerinden organ bağışı kaydı yaptıran bir kişinin vefatı (beyin ölümü) durumunda ne yapılır?',
+                options: [
+                    { text: 'Aileye hiç sorulmadan doğrudan ameliyata alınır.', isCorrect: false },
+                    { text: 'Yasal olarak birinci derece yakınlarından (ailesinden) mutlaka son onay alınır; bu yüzden aileyle önceden konuşmak çok önemlidir.', isCorrect: true },
+                    { text: 'Noter tasdikli vasiyetname yoksa bağış geçersiz sayılır.', isCorrect: false }
+                ],
+                explanation: 'Doğru Gerçek: 2238 sayılı kanun gereği vefat anında aileden onay alınmaktadır. Hayattayken ailenize "Ben organlarımı bağışladım, vasiyetimdir" demeniz, yas anında ailenizin doğru karar vermesini sağlar.'
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let userAnswers = {};
+        let showQuizSummary = false;
+
+        function getQuizScore() {
+            let score = 0;
+            Object.keys(userAnswers).forEach(qIdx => {
+                const ansIdx = userAnswers[qIdx];
+                if (quizQuestions[qIdx].options[ansIdx].isCorrect) {
+                    score++;
+                }
+            });
+            return score;
+        }
+
+        function renderQuiz() {
+            const stepBadge = document.getElementById('quiz-step-badge');
+            const progressTitle = document.getElementById('quiz-progress-title');
+            const scoreEl = document.getElementById('quiz-score');
+            const bodyEl = document.getElementById('quiz-body');
+
+            const score = getQuizScore();
+            const answeredCount = Object.keys(userAnswers).length;
+            const allAnswered = answeredCount === quizQuestions.length;
+            scoreEl.textContent = score;
+
+            if (showQuizSummary) {
+                stepBadge.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                progressTitle.textContent = 'Test Tamamlandı';
+
+                let feedbackTitle = '';
+                let feedbackText = '';
+                if (score === 4) {
+                    feedbackTitle = 'Harika! Organ Bağışı Konusunda Çok Bilinçlisiniz';
+                    feedbackText = 'Tüm yaygın önyargıların ardındaki bilimsel ve hukuki gerçekleri doğru bildiniz. Bu bilgileri aileniz ve çevrenizle paylaşarak farkındalığı büyütebilirsiniz.';
+                } else if (score >= 2) {
+                    feedbackTitle = 'Güzel Bir Başlangıç!';
+                    feedbackText = 'Temel doğruların çoğunu biliyorsunuz. Yanlış yanıtladığınız noktalar toplumda en sık karıştırılan şehir efsaneleridir; açıklamaları inceleyerek netleştirebilirsiniz.';
+                } else {
+                    feedbackTitle = 'Önyargıları Kırmanın Tam Zamanı!';
+                    feedbackText = 'Bu sonuç çok normal çünkü organ bağışıyla ilgili yanlış bilgiler toplumda çok yaygın. Şimdi öğrendiğiniz gerçeklerle çevrenize doğru bilgi aktarabilirsiniz.';
+                }
+
+                bodyEl.innerHTML = `
+                    <div class="text-center py-4">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto mb-4">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-extrabold mb-3">
+                            Skorunuz: ${score} / ${quizQuestions.length} Doğru
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
+                            ${feedbackTitle}
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+                            ${feedbackText}
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="reviewQuizAnswers()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+                                <i class="fa-solid fa-eye mr-1"></i> Soruları İncele
+                            </button>
+                            <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Testi Yeniden Çöz
+                            </button>
+                            <a href="#rehber" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                                Bağış Adımlarına Git <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[currentQuizIndex];
+            stepBadge.textContent = `${currentQuizIndex + 1}/${quizQuestions.length}`;
+            progressTitle.textContent = `Soru ${currentQuizIndex + 1} / ${quizQuestions.length}`;
+
+            const selectedOptIndex = userAnswers[currentQuizIndex];
+            const hasAnswered = selectedOptIndex !== undefined;
+
+            bodyEl.innerHTML = `
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-6 leading-snug">
+                        ${q.question}
+                    </h3>
+
+                    <div class="space-y-3 mb-6">
+                        ${q.options.map((opt, idx) => {
+                            let btnStyle = 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800';
+                            let iconHtml = `<span class="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 shrink-0">${String.fromCharCode(65 + idx)}</span>`;
+
+                            if (hasAnswered) {
+                                if (opt.isCorrect) {
+                                    btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                                    iconHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-check"></i></span>`;
+                                } else if (selectedOptIndex === idx && !opt.isCorrect) {
+                                    btnStyle = 'border-rose-400 bg-rose-50 text-rose-950';
+                                    iconHtml = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-xmark"></i></span>`;
+                                } else {
+                                    btnStyle = 'border-slate-200 bg-slate-50/50 text-slate-400 opacity-75';
+                                }
+                            }
+
+                            return `
+                                <button
+                                    onclick="answerQuiz(${idx})"
+                                    ${hasAnswered ? 'disabled' : ''}
+                                    class="w-full p-4 rounded-2xl border text-left transition flex items-center gap-3.5 text-xs sm:text-sm ${btnStyle}"
+                                >
+                                    ${iconHtml}
+                                    <span>${opt.text}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    ${hasAnswered ? `
+                        <div class="p-4 sm:p-5 rounded-2xl ${q.options[selectedOptIndex].isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-amber-50 border border-amber-200 text-amber-950'} mb-6 text-xs sm:text-sm">
+                            <div class="font-extrabold mb-1 flex items-center gap-2">
+                                <i class="fa-solid ${q.options[selectedOptIndex].isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-info text-amber-600'}"></i>
+                                <span>${q.options[selectedOptIndex].isCorrect ? 'Tebrikler, Doğru Cevap!' : 'Yanlış Bilinen Yaygın Bir Önyargı!'}</span>
+                            </div>
+                            <p class="leading-relaxed">${q.explanation}</p>
+                        </div>
+                    ` : ''}
+
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <button
+                            onclick="prevQuizQuestion()"
+                            ${currentQuizIndex === 0 ? 'disabled' : ''}
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 ${currentQuizIndex === 0 ? 'text-slate-300 cursor-not-allowed' : 'text-slate-700 hover:bg-slate-100'}"
+                        >
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Önceki Soru
+                        </button>
+
+                        <div class="flex items-center gap-1.5">
+                            ${quizQuestions.map((_, i) => `
+                                <button onclick="goToQuizQuestion(${i})" aria-label="Soru ${i + 1}" class="h-2.5 rounded-full transition ${i === currentQuizIndex ? 'w-6 bg-emerald-600' : (userAnswers[i] !== undefined ? 'w-2.5 bg-emerald-300' : 'w-2.5 bg-slate-300')}"></button>
+                            `).join('')}
+                        </div>
+
+                        ${currentQuizIndex < quizQuestions.length - 1 ? `
+                            <button
+                                onclick="nextQuizQuestion()"
+                                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition"
+                            >
+                                Sonraki Soru <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        ` : (allAnswered ? `
+                            <button
+                                onclick="openQuizSummary()"
+                                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition"
+                            >
+                                Sonucu Gör <i class="fa-solid fa-trophy ml-1"></i>
+                            </button>
+                        ` : `
+                            <button
+                                onclick="resetQuiz()"
+                                class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition"
+                            >
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Testi Sıfırla
+                            </button>
+                        `)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerQuiz(optIdx) {
+            userAnswers[currentQuizIndex] = optIdx;
+            renderQuiz();
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                renderQuiz();
+            }
+        }
+
+        function prevQuizQuestion() {
+            if (currentQuizIndex > 0) {
+                currentQuizIndex--;
+                renderQuiz();
+            }
+        }
+
+        function goToQuizQuestion(idx) {
+            showQuizSummary = false;
+            currentQuizIndex = idx;
+            renderQuiz();
+        }
+
+        function openQuizSummary() {
+            showQuizSummary = true;
+            renderQuiz();
+        }
+
+        function reviewQuizAnswers() {
+            showQuizSummary = false;
+            currentQuizIndex = 0;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            userAnswers = {};
+            showQuizSummary = false;
+            renderQuiz();
+            showToast('Önyargı testi sıfırlandı, yeniden başlayabilirsiniz.', 'info');
+        }
+
+        async function copyFamilyMessage() {
+            const text = document.getElementById('family-message-text').innerText.replace(/^"|"$/g, '').trim();
+
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast('Aile bilgilendirme mesajı panoya kopyalandı!', 'success');
+                    return;
+                } catch (err) {
+                    // Fallback below
+                }
+            }
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Aile bilgilendirme mesajı panoya kopyalandı!', 'success');
+            } catch (err) {
+                showToast('Kopyalama sırasında bir sorun oluştu.', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-emerald-800 text-white' : 'bg-slate-900 text-white';
+            const iconClass = type === 'success' ? 'fa-circle-check text-emerald-300' : 'fa-circle-info text-sky-300';
+
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-3 text-xs sm:text-sm font-medium pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-base"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        window.onload = function () {
+            renderMyths();
+            renderOrganExplorer();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
